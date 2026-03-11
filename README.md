@@ -31,7 +31,7 @@ python train_d12.py --dir_img ../dataset/images
 ```
 ground truth images path : ./dataset/gt
 
-* To use HVDualformer+ (C=8), run the following command:
+* To use HVDualformer (C=8), run the following command:
 ```
 python train_d8.py --dir_img ../dataset/images
 ```
@@ -41,7 +41,7 @@ python train_d8.py --dir_img ../dataset/images
 ```
 python test_d12.py
 ```
-* To use HVDualformer+ (C=8), run the following command:
+* To use HVDualformer (C=8), run the following command:
 ```
 python test_d8.py 
 ```
@@ -59,7 +59,7 @@ cd HVDualformerW
 ## Training data
 * The training data is configured based on the methodology described in *[Auto White-Balance Correction for Mixed-Illuminant Scenes(WACV22)](https://arxiv.org/abs/2109.08750)*
 * Training data is available from the *[Rendered WB dataset - Set1](https://cvil.eecs.yorku.ca/projects/public_html/sRGB_WB_correction/dataset.html)*
-* Our pre-trained models are provided in *[model](http://gofile.me/65TdH/sj5T6YOKU)*
+* Our pre-trained models are provided in *[model](https://gofile.me/65TdH/8Ii5GYjHj)*
 ```
 python traintds.py --patch-size <TRAINING PATCH SIZE>
 python traintdsfc.py --patch-size <TRAINING PATCH SIZE>
