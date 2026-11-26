@@ -39,6 +39,13 @@ parser.add_argument('--weight', type=str, default ='Histoformer_best.pth',  help
 
 opt = parser.parse_args()
 
+def calc_deltaE2000(source, target):
+  source = cv2.cvtColor(source, cv2.COLOR_BGR2RGB)
+  target = cv2.cvtColor(target, cv2.COLOR_BGR2RGB)
+  source = color.rgb2lab(source)
+  target = color.rgb2lab(target)
+  error = np.mean(color.deltaE_ciede2000(source,target))
+  return error
 
 def calc_mae(source, target):
   source = np.reshape(source, [-1, 3]).astype(np.float32)
@@ -106,7 +113,7 @@ with torch.no_grad():  #如果沒有這行，那下面在取值的時候要用.d
         for gt_, out_ in zip(label_img.float().permute(0, 2, 3, 1), out_img.float().permute(0, 2, 3, 1)):
 
             mae_and_delta_Es = [[mean_angular_error(gt_.cpu().squeeze().numpy().reshape(-1, 3), out_.cpu().squeeze().numpy().reshape(-1, 3)),
-                                    np.mean(calc_deltaE2000(cv2.cvtColor(gt_.cpu().squeeze().numpy(), cv2.COLOR_RGB2Lab), cv2.cvtColor(out_.cpu().squeeze().numpy(), cv2.COLOR_RGB2Lab)))]]
+                                    np.mean(calc_deltaE2000(gt_.cpu().squeeze().numpy(), out_.cpu().squeeze().numpy()))]]
             mae, deltaE = np.mean(mae_and_delta_Es, axis=0)
             mse = (((gt_ - out_) * 255.) ** 2).mean().cpu().item()
             print("Sample {}/{}: MSE: {}, MAE: {}, DELTA_E: {}".format(i+1, total_images, mse, mae, deltaE), end="\n\n")
